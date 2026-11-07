@@ -1,0 +1,11 @@
+{
+  "meta.title": "Tooltip",
+  "meta.description": "Short hint on hover or focus, teleported to the body and positioned against the trigger.",
+  "props.content": "Tooltip text.",
+  "props.placement": "Preferred placement.",
+  "props.disabled": "Whether the tooltip is disabled.",
+  "slots.default": "Trigger element.",
+  "slots.content": "Custom tooltip content.",
+  "examples.BasicDemo": "Basic usage",
+  "props.appendTo": "Mount target; defaults to the global overlay container."
+}
