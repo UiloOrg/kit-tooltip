@@ -39,18 +39,18 @@ import { UTooltip } from '@uilo/kit-tooltip';
 
 ### Props
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `appendTo?` | `OverlayTarget` | `—` | Mount target; defaults to the global overlay container. |
-| `content?` | `string` | `—` | Tooltip text. |
-| `placement?` | `'top' | 'bottom'` | `'top'` | Preferred placement. |
-| `disabled?` | `boolean` | `false` | Whether the tooltip is disabled. |
+| Prop         | Type            | Default   | Description                                             |
+| ------------ | --------------- | --------- | ------------------------------------------------------- |
+| `appendTo?`  | `OverlayTarget` | `—`       | Mount target; defaults to the global overlay container. |
+| `content?`   | `string`        | `—`       | Tooltip text.                                           |
+| `placement?` | `'top'          | 'bottom'` | `'top'`                                                 | Preferred placement. |
+| `disabled?`  | `boolean`       | `false`   | Whether the tooltip is disabled.                        |
 
 ### Slots
 
-| Slot | Description |
-| --- | --- |
-| `default` | Trigger element. |
+| Slot      | Description             |
+| --------- | ----------------------- |
+| `default` | Trigger element.        |
 | `content` | Custom tooltip content. |
 
 ## Examples

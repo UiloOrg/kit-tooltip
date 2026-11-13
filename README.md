@@ -39,18 +39,18 @@ import { UTooltip } from '@uilo/kit-tooltip';
 
 ### 属性
 
-| 属性 | 类型 | 默认值 | 说明 |
-| --- | --- | --- | --- |
-| `appendTo?` | `OverlayTarget` | `—` | 挂载位置；默认使用全局 overlay 容器。 |
-| `content?` | `string` | `—` | 提示文本。 |
-| `placement?` | `'top' | 'bottom'` | `'top'` | 出现位置。 |
-| `disabled?` | `boolean` | `false` | 是否禁用。 |
+| 属性         | 类型            | 默认值    | 说明                                  |
+| ------------ | --------------- | --------- | ------------------------------------- |
+| `appendTo?`  | `OverlayTarget` | `—`       | 挂载位置；默认使用全局 overlay 容器。 |
+| `content?`   | `string`        | `—`       | 提示文本。                            |
+| `placement?` | `'top'          | 'bottom'` | `'top'`                               | 出现位置。 |
+| `disabled?`  | `boolean`       | `false`   | 是否禁用。                            |
 
 ### 插槽
 
-| 插槽 | 说明 |
-| --- | --- |
-| `default` | 触发元素。 |
+| 插槽      | 说明             |
+| --------- | ---------------- |
+| `default` | 触发元素。       |
 | `content` | 自定义提示内容。 |
 
 ## 示例
