@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { UButton } from '@uilo/kit-button';
 
-import { UTooltip } from '../src';
+import { UTooltip } from '@uilo/kit-tooltip';
 </script>
 
 <template>

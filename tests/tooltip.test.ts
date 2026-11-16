@@ -49,3 +49,12 @@ describe('UTooltip', () => {
     expect(wrapper.find('[role="tooltip"]').exists()).toBe(false);
   });
 });
+
+describe('inline 预览', () => {
+  it('同时展示触发元素与气泡', () => {
+    const wrapper = mount(UTooltip, { props: { inline: true, content: '说明' } });
+    expect(wrapper.find('[role="tooltip"]').text()).toBe('说明');
+    expect(wrapper.find('.u-tooltip__trigger.is-inline').exists()).toBe(true);
+    wrapper.unmount();
+  });
+});

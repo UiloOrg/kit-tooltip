@@ -1,16 +1,21 @@
 <script setup lang="ts">
-import { useId } from '@uilo/kit-use-id';
 import { resolveOverlayContainer } from '@uilo/kit-overlay';
+import { useId } from '@uilo/kit-use-id';
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 
 import type { Props, Slots } from './tooltip.types';
 
-const props = withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props & { inline?: boolean }>(), {
   content: '',
   placement: 'top',
   disabled: false,
+  inline: false,
 });
-const to = computed(() => resolveOverlayContainer('tooltip', props.appendTo));
+const targetVersion = ref(0);
+const to = computed(() => {
+  void targetVersion.value;
+  return resolveOverlayContainer('tooltip', props.appendTo);
+});
 defineSlots<Slots>();
 
 const tooltipId = useId('u-tooltip');
@@ -35,6 +40,7 @@ const update = (): void => {
 
 const show = async (): Promise<void> => {
   if (props.disabled) return;
+  targetVersion.value += 1;
   open.value = true;
   await nextTick();
   update();
@@ -68,6 +74,7 @@ onBeforeUnmount(() => {
   <span
     ref="trigger"
     class="u-tooltip__trigger"
+    :class="{ 'is-inline': inline }"
     :aria-describedby="open ? tooltipId : undefined"
     @mouseenter="show"
     @mouseleave="hide"
@@ -76,8 +83,15 @@ onBeforeUnmount(() => {
   >
     <slot />
   </span>
-  <Teleport :to="to">
-    <div v-if="open" :id="tooltipId" class="u-tooltip__bubble" :style="style" role="tooltip">
+  <Teleport :to="to" :disabled="inline === true">
+    <div
+      v-if="open || inline"
+      :id="tooltipId"
+      class="u-tooltip__bubble"
+      :class="{ 'is-inline': inline }"
+      :style="inline ? undefined : style"
+      role="tooltip"
+    >
       <slot name="content">{{ content }}</slot>
     </div>
   </Teleport>
@@ -87,6 +101,20 @@ onBeforeUnmount(() => {
 .u-tooltip__trigger {
   display: inline-flex;
   max-width: 100%;
+}
+
+.u-tooltip__trigger.is-inline {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.u-tooltip__bubble.is-inline {
+  position: static;
+  max-width: none;
+  margin-inline: auto;
+  box-shadow: none;
 }
 
 .u-tooltip__bubble {

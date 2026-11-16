@@ -6,17 +6,12 @@ Short hint on hover or focus, teleported to the body and positioned against the 
 
 - Category：Overlay
 - Since：0.1.0
+- Repository：[UiloOrg/kit-tooltip](https://github.com/UiloOrg/kit-tooltip)
 
 ## Install
 
 ```bash
 pnpm add @uilo/kit-tooltip
-```
-
-Import styles：
-
-```ts
-import '@uilo/kit-tooltip/style.css';
 ```
 
 ## Usage
@@ -35,16 +30,21 @@ import { UTooltip } from '@uilo/kit-tooltip';
 </template>
 ```
 
+## Examples
+
+- `BasicDemo.en-US.vue`: Basic usage
+
 ## API
 
 ### Props
 
-| Prop         | Type            | Default   | Description                                             |
-| ------------ | --------------- | --------- | ------------------------------------------------------- |
-| `appendTo?`  | `OverlayTarget` | `—`       | Mount target; defaults to the global overlay container. |
-| `content?`   | `string`        | `—`       | Tooltip text.                                           |
-| `placement?` | `'top'          | 'bottom'` | `'top'`                                                 | Preferred placement. |
-| `disabled?`  | `boolean`       | `false`   | Whether the tooltip is disabled.                        |
+| Prop         | Type            | Default   | Description                                                       |
+| ------------ | --------------- | --------- | ----------------------------------------------------------------- |
+| `appendTo?`  | `OverlayTarget` | `—`       | Mount target; defaults to the global overlay container.           |
+| `inline?`    | `boolean`       | `false`   | Render inline in the document flow for docs or embedded previews. |
+| `content?`   | `string`        | `—`       | Tooltip text.                                                     |
+| `placement?` | `'top'          | 'bottom'` | `'top'`                                                           | Preferred placement. |
+| `disabled?`  | `boolean`       | `false`   | Whether the tooltip is disabled.                                  |
 
 ### Slots
 
@@ -52,7 +52,3 @@ import { UTooltip } from '@uilo/kit-tooltip';
 | --------- | ----------------------- |
 | `default` | Trigger element.        |
 | `content` | Custom tooltip content. |
-
-## Examples
-
-- `BasicDemo.en-US.vue`: Basic usage

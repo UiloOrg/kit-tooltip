@@ -6,17 +6,12 @@
 
 - 分类：浮层
 - 起始版本：0.1.0
+- 仓库：[UiloOrg/kit-tooltip](https://github.com/UiloOrg/kit-tooltip)
 
 ## 安装
 
 ```bash
 pnpm add @uilo/kit-tooltip
-```
-
-按需引入样式：
-
-```ts
-import '@uilo/kit-tooltip/style.css';
 ```
 
 ## 使用
@@ -35,16 +30,21 @@ import { UTooltip } from '@uilo/kit-tooltip';
 </template>
 ```
 
+## 示例
+
+- `BasicDemo.vue`：基础用法
+
 ## API
 
 ### 属性
 
-| 属性         | 类型            | 默认值    | 说明                                  |
-| ------------ | --------------- | --------- | ------------------------------------- |
-| `appendTo?`  | `OverlayTarget` | `—`       | 挂载位置；默认使用全局 overlay 容器。 |
-| `content?`   | `string`        | `—`       | 提示文本。                            |
-| `placement?` | `'top'          | 'bottom'` | `'top'`                               | 出现位置。 |
-| `disabled?`  | `boolean`       | `false`   | 是否禁用。                            |
+| 属性         | 类型            | 默认值    | 说明                                       |
+| ------------ | --------------- | --------- | ------------------------------------------ |
+| `appendTo?`  | `OverlayTarget` | `—`       | 挂载位置；默认使用全局 overlay 容器。      |
+| `inline?`    | `boolean`       | `false`   | 内联渲染在文档流中，用于文档或嵌入式预览。 |
+| `content?`   | `string`        | `—`       | 提示文本。                                 |
+| `placement?` | `'top'          | 'bottom'` | `'top'`                                    | 出现位置。 |
+| `disabled?`  | `boolean`       | `false`   | 是否禁用。                                 |
 
 ### 插槽
 
@@ -52,7 +52,3 @@ import { UTooltip } from '@uilo/kit-tooltip';
 | --------- | ---------------- |
 | `default` | 触发元素。       |
 | `content` | 自定义提示内容。 |
-
-## 示例
-
-- `BasicDemo.vue`：基础用法
