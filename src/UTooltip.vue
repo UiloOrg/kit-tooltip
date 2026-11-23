@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { resolveOverlayContainer } from '@uilo/kit-overlay';
+import { resolveOverlayContainer, useZIndex } from '@uilo/kit-overlay';
 import { useId } from '@uilo/kit-use-id';
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 
@@ -20,21 +20,49 @@ defineSlots<Slots>();
 
 const tooltipId = useId('u-tooltip');
 const trigger = ref<HTMLElement | null>(null);
+const bubble = ref<HTMLElement | null>(null);
 const open = ref(false);
+const zIndex = useZIndex(
+  'feedback',
+  computed(() => !props.inline && (open.value || props.inline)),
+);
 const style = ref<Record<string, string>>({});
+const bubbleStyle = computed(() => {
+  if (props.inline) return undefined;
+  return zIndex.value === undefined ? style.value : { ...style.value, zIndex: zIndex.value };
+});
 
 const onKeydown = (event: KeyboardEvent): void => {
   if (event.key === 'Escape') hide();
 };
 
+const resolvePlacement = (rect: DOMRect, height: number, gap: number): 'top' | 'bottom' => {
+  const topSpace = rect.top;
+  const bottomSpace = window.innerHeight - rect.bottom;
+  if (props.placement === 'top') {
+    return topSpace < height + gap && bottomSpace > topSpace ? 'bottom' : 'top';
+  }
+  return bottomSpace < height + gap && topSpace > bottomSpace ? 'top' : 'bottom';
+};
+
+const clampCenter = (center: number, width: number): number =>
+  Math.min(
+    Math.max(center, width / 2 + 8),
+    Math.max(width / 2 + 8, window.innerWidth - width / 2 - 8),
+  );
+
 const update = (): void => {
   const rect = trigger.value?.getBoundingClientRect();
   if (!rect) return;
   const gap = 8;
+  const height = bubble.value?.offsetHeight ?? 0;
+  const width = bubble.value?.offsetWidth ?? 0;
+  const placement = resolvePlacement(rect, height, gap);
+  const center = clampCenter(rect.left + rect.width / 2, width);
   style.value = {
-    top: `${props.placement === 'top' ? rect.top - gap : rect.bottom + gap}px`,
-    left: `${rect.left + rect.width / 2}px`,
-    transform: props.placement === 'top' ? 'translate(-50%, -100%)' : 'translate(-50%, 0)',
+    top: `${placement === 'top' ? rect.top - gap : rect.bottom + gap}px`,
+    left: `${center}px`,
+    transform: placement === 'top' ? 'translate(-50%, -100%)' : 'translate(-50%, 0)',
   };
 };
 
@@ -87,9 +115,10 @@ onBeforeUnmount(() => {
     <div
       v-if="open || inline"
       :id="tooltipId"
+      ref="bubble"
       class="u-tooltip__bubble"
       :class="{ 'is-inline': inline }"
-      :style="inline ? undefined : style"
+      :style="bubbleStyle"
       role="tooltip"
     >
       <slot name="content">{{ content }}</slot>
@@ -119,7 +148,7 @@ onBeforeUnmount(() => {
 
 .u-tooltip__bubble {
   position: fixed;
-  z-index: var(--uilo-z-tooltip, 1100);
+  z-index: var(--uilo-z-feedback, 4000);
   max-width: 280px;
   padding: var(--uilo-space-1) var(--uilo-space-2);
   border-radius: var(--uilo-radius-sm);
