@@ -1,6 +1,8 @@
 # UTooltip Tooltip
 
-> Auto-generated. Edit TSDoc in `src/*.types.ts` or `src/meta.ts`, then run `pnpm docs:gen`.
+[简体中文](https://github.com/UiloOrg/kit-tooltip/blob/main/README.md) | English
+
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
 Short hint on hover or focus, teleported to the body and positioned against the trigger.
 
@@ -38,17 +40,17 @@ import { UTooltip } from '@uilo/kit-tooltip';
 
 ### Props
 
-| Prop         | Type            | Default   | Description                                                       |
-| ------------ | --------------- | --------- | ----------------------------------------------------------------- |
-| `appendTo?`  | `OverlayTarget` | `—`       | Mount target; defaults to the global overlay container.           |
-| `inline?`    | `boolean`       | `false`   | Render inline in the document flow for docs or embedded previews. |
-| `content?`   | `string`        | `—`       | Tooltip text.                                                     |
-| `placement?` | `'top'          | 'bottom'` | `'top'`                                                           | Preferred placement. |
-| `disabled?`  | `boolean`       | `false`   | Whether the tooltip is disabled.                                  |
+| Prop         | Type                | Default | Description                                                       |
+| ------------ | ------------------- | ------- | ----------------------------------------------------------------- |
+| `appendTo?`  | `OverlayTarget`     | `—`     | Mount target; defaults to the global overlay container.           |
+| `inline?`    | `boolean`           | `false` | Render inline in the document flow for docs or embedded previews. |
+| `content?`   | `string`            | `—`     | Tooltip text.                                                     |
+| `placement?` | `'top' \| 'bottom'` | `'top'` | Preferred placement.                                              |
+| `disabled?`  | `boolean`           | `false` | Whether the tooltip is disabled.                                  |
 
 ### Slots
 
-| Slot      | Description             |
-| --------- | ----------------------- |
-| `default` | Trigger element.        |
-| `content` | Custom tooltip content. |
+| Slot      | Payload | Description             |
+| --------- | ------- | ----------------------- |
+| `default` | —       | Trigger element.        |
+| `content` | —       | Custom tooltip content. |
