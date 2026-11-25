@@ -1,0 +1,4 @@
+{
+  "meta.title": "文字提示",
+  "meta.description": "悬浮或聚焦时显示简短说明，浮层挂载到 body 并按触发元素定位。"
+}

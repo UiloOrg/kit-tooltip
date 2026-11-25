@@ -2,7 +2,7 @@
 
 English | [简体中文](https://github.com/UiloOrg/kit-tooltip/blob/main/README.zh-CN.md)
 
-> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
+> Auto-generated. Edit TSDoc in the component `<script>` block, copy in `src/i18n/*.json`, or `uilo` in `package.json`, then run `pnpm docs:gen`.
 
 Short hint on hover or focus, teleported to the body and positioned against the trigger.
 
