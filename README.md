@@ -1,22 +1,22 @@
-# UTooltip 文字提示
+# UTooltip Tooltip
 
-简体中文 | [English](https://github.com/UiloOrg/kit-tooltip/blob/main/README.en.md)
+English | [简体中文](https://github.com/UiloOrg/kit-tooltip/blob/main/README.zh-CN.md)
 
-> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
-悬浮或聚焦时显示简短说明，浮层挂载到 body 并按触发元素定位。
+Short hint on hover or focus, teleported to the body and positioned against the trigger.
 
-- 分类：浮层
-- 起始版本：0.1.0
-- 仓库：[UiloOrg/kit-tooltip](https://github.com/UiloOrg/kit-tooltip)
+- Category：Overlay
+- Since：0.1.0
+- Repository：[UiloOrg/kit-tooltip](https://github.com/UiloOrg/kit-tooltip)
 
-## 安装
+## Install
 
 ```bash
 pnpm add @uilo/kit-tooltip
 ```
 
-## 使用
+## Usage
 
 ```vue
 <script setup lang="ts">
@@ -26,31 +26,31 @@ import { UTooltip } from '@uilo/kit-tooltip';
 </script>
 
 <template>
-  <UTooltip content="查看当前版本与更新记录">
-    <UButton size="sm">版本详情</UButton>
+  <UTooltip content="View the current version and changelog">
+    <UButton size="sm">Version details</UButton>
   </UTooltip>
 </template>
 ```
 
-## 示例
+## Examples
 
-- `BasicDemo.vue`：基础用法
+- `BasicDemo.en-US.vue`: Basic usage
 
 ## API
 
-### 属性
+### Props
 
-| 属性         | 类型                | 默认值  | 说明                                       |
-| ------------ | ------------------- | ------- | ------------------------------------------ |
-| `appendTo?`  | `OverlayTarget`     | `—`     | 挂载位置；默认使用全局 overlay 容器。      |
-| `inline?`    | `boolean`           | `false` | 内联渲染在文档流中，用于文档或嵌入式预览。 |
-| `content?`   | `string`            | `—`     | 提示文本。                                 |
-| `placement?` | `'top' \| 'bottom'` | `'top'` | 出现位置。                                 |
-| `disabled?`  | `boolean`           | `false` | 是否禁用。                                 |
+| Prop         | Type                | Default | Description                                                       |
+| ------------ | ------------------- | ------- | ----------------------------------------------------------------- |
+| `appendTo?`  | `OverlayTarget`     | `—`     | Mount target; defaults to the global overlay container.           |
+| `inline?`    | `boolean`           | `false` | Render inline in the document flow for docs or embedded previews. |
+| `content?`   | `string`            | `—`     | Tooltip text.                                                     |
+| `placement?` | `'top' \| 'bottom'` | `'top'` | Preferred placement.                                              |
+| `disabled?`  | `boolean`           | `false` | Whether the tooltip is disabled.                                  |
 
-### 插槽
+### Slots
 
-| 插槽      | 参数 | 说明             |
-| --------- | ---- | ---------------- |
-| `default` | —    | 触发元素。       |
-| `content` | —    | 自定义提示内容。 |
+| Slot      | Payload | Description             |
+| --------- | ------- | ----------------------- |
+| `default` | —       | Trigger element.        |
+| `content` | —       | Custom tooltip content. |
