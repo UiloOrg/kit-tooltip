@@ -173,7 +173,7 @@ onBeforeUnmount(() => {
   display: flex;
   justify-content: center;
   width: 100%;
-  margin-bottom: 8px;
+  margin-bottom: var(--uilo-space-2);
 }
 
 .u-tooltip__bubble.is-inline {
