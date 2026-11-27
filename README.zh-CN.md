@@ -9,6 +9,7 @@
 - 分类：浮层
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-tooltip](https://github.com/UiloOrg/kit-tooltip)
+- 文档：[uilo.dev/zh-CN/components/tooltip](https://uilo.dev/zh-CN/components/tooltip)
 
 ## 安装
 
@@ -17,6 +18,12 @@ pnpm add @uilo/kit-tooltip
 ```
 
 ## 使用
+
+```ts
+import { UTooltip } from '@uilo/kit-tooltip';
+```
+
+## 示例
 
 ```vue
 <script setup lang="ts">
@@ -31,10 +38,6 @@ import { UTooltip } from '@uilo/kit-tooltip';
   </UTooltip>
 </template>
 ```
-
-## 示例
-
-- `BasicDemo.vue`：基础用法
 
 ## API
 

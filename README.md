@@ -9,6 +9,7 @@ Short hint on hover or focus, teleported to the body and positioned against the 
 - Category：Overlay
 - Since：0.1.0
 - Repository：[UiloOrg/kit-tooltip](https://github.com/UiloOrg/kit-tooltip)
+- Documentation：[uilo.dev/components/tooltip](https://uilo.dev/components/tooltip)
 
 ## Install
 
@@ -17,6 +18,12 @@ pnpm add @uilo/kit-tooltip
 ```
 
 ## Usage
+
+```ts
+import { UTooltip } from '@uilo/kit-tooltip';
+```
+
+## Examples
 
 ```vue
 <script setup lang="ts">
@@ -31,10 +38,6 @@ import { UTooltip } from '@uilo/kit-tooltip';
   </UTooltip>
 </template>
 ```
-
-## Examples
-
-- `BasicDemo.en-US.vue`: Basic usage
 
 ## API
 
