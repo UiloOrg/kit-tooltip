@@ -1,4 +1,9 @@
 {
   "meta.title": "文字提示",
-  "meta.description": "悬浮或聚焦时显示简短说明，浮层挂载到 body 并按触发元素定位。"
+  "meta.description": "悬浮、聚焦或点击时显示简短说明，支持 12 个方向、箭头、延迟、受控显示与自动翻转。",
+  "examples.BasicDemo": "基础用法",
+  "examples.PlacementDemo": "出现位置",
+  "examples.TriggerDemo": "触发方式",
+  "examples.DelayDemo": "延迟与箭头",
+  "examples.ControlledDemo": "受控显示"
 }

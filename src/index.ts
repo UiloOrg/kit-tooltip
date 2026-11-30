@@ -1,2 +1,8 @@
 export { default as UTooltip } from './UTooltip.vue';
-export type { Props as TooltipProps, Slots as TooltipSlots } from './UTooltip.vue';
+export type {
+  Emits as TooltipEmits,
+  Props as TooltipProps,
+  Slots as TooltipSlots,
+  TooltipPlacement,
+  TooltipTrigger,
+} from './UTooltip.vue';

@@ -1,11 +1,25 @@
 {
   "meta.title": "Tooltip",
-  "meta.description": "Short hint on hover or focus, teleported to the body and positioned against the trigger.",
+  "meta.description": "Short hint on hover, focus or click with 12 placements, arrow, delays, controlled open state and automatic flipping.",
+  "props.appendTo": "Mount target; defaults to a persistent tooltip layer.",
+  "props.inline": "Render inline in the document flow for docs or embedded previews.",
   "props.content": "Tooltip text.",
   "props.placement": "Preferred placement.",
+  "props.trigger": "Trigger mode.",
+  "props.arrow": "Whether to show the arrow.",
+  "props.offset": "Distance from the trigger.",
+  "props.maxWidth": "Maximum bubble width.",
+  "props.openDelay": "Open delay in milliseconds.",
+  "props.closeDelay": "Close delay in milliseconds.",
+  "props.open": "Whether the tooltip is open; controlled when provided.",
+  "props.defaultOpen": "Whether the tooltip is open by default.",
   "props.disabled": "Whether the tooltip is disabled.",
+  "events.update:open": "Open state changed.",
   "slots.default": "Trigger element.",
   "slots.content": "Custom tooltip content.",
   "examples.BasicDemo": "Basic usage",
-  "props.appendTo": "Mount target; defaults to the global overlay container."
+  "examples.PlacementDemo": "Placement",
+  "examples.TriggerDemo": "Triggers",
+  "examples.DelayDemo": "Delays and arrow",
+  "examples.ControlledDemo": "Controlled open"
 }

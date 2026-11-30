@@ -1,5 +1,5 @@
 import { mount } from '@vue/test-utils';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import UTooltip from '../src/UTooltip.vue';
 
@@ -56,5 +56,55 @@ describe('inline 预览', () => {
     expect(wrapper.find('[role="tooltip"]').text()).toBe('说明');
     expect(wrapper.find('.u-tooltip__trigger.is-inline').exists()).toBe(true);
     wrapper.unmount();
+  });
+
+  it('支持打开与关闭延迟', async () => {
+    vi.useFakeTimers();
+    const wrapper = mount(UTooltip, {
+      ...options,
+      props: { content: '延迟说明', openDelay: 200, closeDelay: 100 },
+      slots: { default: '<button type="button">按钮</button>' },
+    });
+    const trigger = wrapper.find('.u-tooltip__trigger');
+    await trigger.trigger('mouseenter');
+    expect(wrapper.find('[role="tooltip"]').exists()).toBe(false);
+    await vi.advanceTimersByTimeAsync(200);
+    await wrapper.vm.$nextTick();
+    expect(wrapper.find('[role="tooltip"]').exists()).toBe(true);
+    await trigger.trigger('mouseleave');
+    expect(wrapper.find('[role="tooltip"]').exists()).toBe(true);
+    await vi.advanceTimersByTimeAsync(100);
+    await wrapper.vm.$nextTick();
+    expect(wrapper.find('[role="tooltip"]').exists()).toBe(false);
+    vi.useRealTimers();
+  });
+
+  it('点击触发切换，并在外部按下时关闭', async () => {
+    const wrapper = mount(UTooltip, {
+      ...options,
+      props: { content: '点击说明', trigger: 'click' },
+      slots: { default: '<button type="button">按钮</button>' },
+    });
+    const trigger = wrapper.find('.u-tooltip__trigger');
+    await trigger.trigger('click');
+    await wrapper.vm.$nextTick();
+    expect(wrapper.find('[role="tooltip"]').exists()).toBe(true);
+    document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+    await wrapper.vm.$nextTick();
+    expect(wrapper.find('[role="tooltip"]').exists()).toBe(false);
+  });
+
+  it('受控 open 与箭头', async () => {
+    const wrapper = mount(UTooltip, {
+      ...options,
+      props: { content: '受控说明', open: true, placement: 'bottom-start' },
+      slots: { default: '<button type="button">按钮</button>' },
+    });
+    await wrapper.vm.$nextTick();
+    expect(wrapper.find('[role="tooltip"]').exists()).toBe(true);
+    expect(wrapper.find('.u-tooltip__arrow').exists()).toBe(true);
+    expect(wrapper.find('[role="tooltip"]').classes()).toContain('is-bottom');
+    await wrapper.setProps({ open: false });
+    expect(wrapper.find('[role="tooltip"]').exists()).toBe(false);
   });
 });
