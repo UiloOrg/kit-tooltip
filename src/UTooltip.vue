@@ -211,7 +211,8 @@ const verticalPosition = (
   align: Align,
 ): { left: number; top: number; arrow: string } => {
   const { width, height } = size;
-  const top = side === 'top' ? rect.top - props.offset - height : rect.bottom + props.offset;
+  const rawTop = side === 'top' ? rect.top - props.offset - height : rect.bottom + props.offset;
+  const top = clamp(rawTop, 8, window.innerHeight - height - 8);
   const anchor =
     align === 'start'
       ? rect.left
@@ -233,7 +234,8 @@ const horizontalPosition = (
   align: Align,
 ): { left: number; top: number; arrow: string } => {
   const { width, height } = size;
-  const left = side === 'left' ? rect.left - props.offset - width : rect.right + props.offset;
+  const rawLeft = side === 'left' ? rect.left - props.offset - width : rect.right + props.offset;
+  const left = clamp(rawLeft, 8, window.innerWidth - width - 8);
   const anchor =
     align === 'start'
       ? rect.top
