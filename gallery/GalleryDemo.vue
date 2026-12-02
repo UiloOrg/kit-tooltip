@@ -6,7 +6,7 @@ import { UTooltip } from '@uilo/kit-tooltip';
 
 <template>
   <div class="gallery-demo">
-    <UTooltip inline content="提示内容"><UButton>悬停查看</UButton></UTooltip>
+    <UTooltip inline content="提示内容"><UButton size="sm">悬停查看</UButton></UTooltip>
   </div>
 </template>
 
@@ -14,53 +14,30 @@ import { UTooltip } from '@uilo/kit-tooltip';
 .gallery-demo {
   box-sizing: border-box;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--uilo-space-2);
-  width: 180px;
-  padding: var(--uilo-space-3);
+  width: 200px;
+  padding: var(--uilo-space-2);
   border-radius: var(--uilo-radius-lg);
-  background: var(--uilo-color-bg-surface);
-  box-shadow: var(--uilo-shadow-sm);
+  background-color: var(--uilo-color-bg-subtle);
 }
 
-.gallery-demo > * {
-  flex-shrink: 0;
+.gallery-demo :deep(.u-tooltip__trigger) {
+  margin-bottom: 6px;
 }
 
-.row {
-  display: flex;
-  align-items: center;
-  gap: var(--uilo-space-2);
-}
-
-.block {
-  position: relative;
-  width: 100%;
-  height: 64px;
-}
-
-.media {
-  width: 100%;
-}
-
-.bar {
-  padding: var(--uilo-space-1) var(--uilo-space-2);
-  border-radius: var(--uilo-radius-sm);
-  background: var(--uilo-color-bg-subtle);
-  color: var(--uilo-color-text-secondary);
+.gallery-demo :deep(.u-tooltip__trigger .u-button) {
+  height: 24px;
+  padding: 0 var(--uilo-space-2);
   font-size: var(--uilo-font-size-12);
 }
 
-.cell {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 28px;
+.gallery-demo :deep(.u-tooltip__bubble) {
+  padding: var(--uilo-space-1) var(--uilo-space-2);
+  white-space: nowrap;
   border-radius: var(--uilo-radius-sm);
-  background: var(--uilo-color-brand-100);
-  color: var(--uilo-color-brand-700);
+  box-shadow: var(--uilo-shadow-md);
   font-size: var(--uilo-font-size-12);
 }
 </style>
