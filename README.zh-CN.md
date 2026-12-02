@@ -224,7 +224,7 @@ const open = ref(false);
 | -------------- | ------------------ | --------- | ------------------------------------------ |
 | `appendTo?`    | `OverlayTarget`    | `—`       | 挂载位置；默认使用常驻 tooltip 层。        |
 | `inline?`      | `boolean`          | `false`   | 内联渲染在文档流中，用于文档或嵌入式预览。 |
-| `content?`     | `string`           | `—`       | 提示文本。                                 |
+| `content?`     | `string`           | `''`      | 提示文本。                                 |
 | `placement?`   | `TooltipPlacement` | `'top'`   | 出现位置。                                 |
 | `trigger?`     | `TooltipTrigger`   | `'hover'` | 触发方式。                                 |
 | `arrow?`       | `boolean`          | `true`    | 是否显示箭头。                             |

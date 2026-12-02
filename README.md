@@ -231,7 +231,7 @@ const open = ref(false);
 | -------------- | ------------------ | --------- | ----------------------------------------------------------------- |
 | `appendTo?`    | `OverlayTarget`    | `—`       | Mount target; defaults to a persistent tooltip layer.             |
 | `inline?`      | `boolean`          | `false`   | Render inline in the document flow for docs or embedded previews. |
-| `content?`     | `string`           | `—`       | Tooltip text.                                                     |
+| `content?`     | `string`           | `''`      | Tooltip text.                                                     |
 | `placement?`   | `TooltipPlacement` | `'top'`   | Preferred placement.                                              |
 | `trigger?`     | `TooltipTrigger`   | `'hover'` | Trigger mode.                                                     |
 | `arrow?`       | `boolean`          | `true`    | Whether to show the arrow.                                        |

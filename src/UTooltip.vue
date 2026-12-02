@@ -126,13 +126,14 @@ export interface Slots {
 </script>
 
 <script setup lang="ts">
+import { useComponentEvents, useComponentProps } from '@uilo/kit-config';
 import { useZIndex } from '@uilo/kit-overlay';
 import { useId } from '@uilo/kit-use-id';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
 import type { OverlayTarget } from '@uilo/kit-overlay';
 
-const props = withDefaults(defineProps<Props>(), {
+const rawProps = withDefaults(defineProps<Props>(), {
   content: '',
   placement: 'top',
   trigger: 'hover',
@@ -147,6 +148,8 @@ const props = withDefaults(defineProps<Props>(), {
   inline: false,
 });
 const emit = defineEmits<Emits>();
+const props = useComponentProps('UTooltip', rawProps);
+const eventDefaults = useComponentEvents('UTooltip');
 const to = computed(() => props.appendTo ?? resolveTooltipLayer());
 defineSlots<Slots>();
 
@@ -287,6 +290,7 @@ const clearHideTimer = (): void => {
 const setOpen = (value: boolean): void => {
   if (isOpen.value === value) return;
   if (props.open === undefined) innerOpen.value = value;
+  eventDefaults.value?.['update:open']?.(value);
   emit('update:open', value);
 };
 

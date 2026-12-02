@@ -1,11 +1,27 @@
 import { mount } from '@vue/test-utils';
+import { h } from 'vue';
 import { describe, expect, it, vi } from 'vitest';
+
+import { UiloConfigProvider } from '@uilo/kit-config';
 
 import UTooltip from '../src/UTooltip.vue';
 
 const options = { global: { stubs: { teleport: true } } };
 
 describe('UTooltip', () => {
+  it('全局 componentsDefault 的 update:open 处理器会执行', async () => {
+    const update = vi.fn();
+    const wrapper = mount(UiloConfigProvider, {
+      props: {
+        config: { componentsDefault: { UTooltip: { events: { 'update:open': update } } } },
+      },
+      slots: { default: () => h(UTooltip, { content: '提示' }, { default: () => '触发' }) },
+    });
+    const trigger = wrapper.find('.u-tooltip__trigger');
+    await trigger.trigger('mouseenter');
+    expect(update).toHaveBeenCalledWith(true);
+  });
+
   it('悬浮显示提示并在移出后隐藏', async () => {
     const wrapper = mount(UTooltip, {
       ...options,
