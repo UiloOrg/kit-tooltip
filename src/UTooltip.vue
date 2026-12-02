@@ -464,9 +464,9 @@ onBeforeUnmount(() => {
   max-width: 280px;
   padding: var(--uilo-space-1) var(--uilo-space-2);
   border-radius: var(--uilo-radius-sm);
-  background: var(--uilo-color-neutral-900);
+  background: var(--uilo-color-text-primary);
   box-shadow: var(--uilo-shadow-md);
-  color: var(--uilo-color-white);
+  color: var(--uilo-color-text-inverse);
   font-family: var(--uilo-font-sans);
   font-size: var(--uilo-font-size-12);
   line-height: var(--uilo-line-height-body);
