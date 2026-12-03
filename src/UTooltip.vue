@@ -127,7 +127,7 @@ export interface Slots {
 
 <script setup lang="ts">
 import { useComponentEvents, useComponentProps } from '@uilo/kit-config';
-import { useZIndex } from '@uilo/kit-overlay';
+import { useAnchorLayout, useDismiss, useZIndex } from '@uilo/kit-overlay';
 import { useId } from '@uilo/kit-use-id';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
@@ -153,22 +153,43 @@ const eventDefaults = useComponentEvents('UTooltip');
 const to = computed(() => props.appendTo ?? resolveTooltipLayer());
 defineSlots<Slots>();
 
-type Side = 'top' | 'bottom' | 'left' | 'right';
-type Align = 'center' | 'start' | 'end';
-
 const tooltipId = useId('u-tooltip');
 const mounted = ref(false);
 const triggerEl = ref<HTMLElement | null>(null);
 const bubble = ref<HTMLElement | null>(null);
 const innerOpen = ref(props.defaultOpen);
+const coarsePointer = ref(false);
 const isOpen = computed(() => props.open ?? innerOpen.value);
+const resolvedTrigger = computed<TooltipTrigger>(() =>
+  props.trigger === 'hover' && coarsePointer.value ? 'click' : props.trigger,
+);
 const zIndex = useZIndex(
   'feedback',
   computed(() => !props.inline && isOpen.value),
 );
-const style = ref<Record<string, string>>({});
-const arrowStyle = ref<Record<string, string>>({});
-const activeSide = ref<Side>((props.placement.split('-')[0] as Side) ?? 'top');
+const panelSize = ref({ width: 0, height: 0 });
+const layout = useAnchorLayout(triggerEl, () => props.placement, {
+  offset: () => props.offset,
+  panelSize,
+  flip: 'space',
+  arrow: () => props.arrow,
+});
+const style = computed(() => {
+  const { left, top, ...rest } = layout.value.style;
+  return {
+    ...rest,
+    left: `${Math.round(Number.parseFloat(left ?? '0'))}px`,
+    top: `${Math.round(Number.parseFloat(top ?? '0'))}px`,
+  };
+});
+const activeSide = computed(() => layout.value.side);
+const arrowStyle = computed<Record<string, string>>(() => {
+  const offset = layout.value.arrow;
+  if (!offset) return {};
+  const vertical = activeSide.value === 'top' || activeSide.value === 'bottom';
+  const result: Record<string, string> = vertical ? { left: offset } : { top: offset };
+  return result;
+});
 const maxWidthValue = computed(() =>
   typeof props.maxWidth === 'number' ? `${props.maxWidth}px` : props.maxWidth,
 );
@@ -179,103 +200,18 @@ const bubbleStyle = computed<Record<string, string | number> | undefined>(() => 
     : { ...style.value, maxWidth: maxWidthValue.value, zIndex: zIndex.value };
 });
 
-const clamp = (value: number, min: number, max: number): number =>
-  Math.min(Math.max(value, min), Math.max(min, max));
-
-const parsePlacement = (): { side: Side; align: Align } => {
-  const [side, align = 'center'] = props.placement.split('-') as [Side, Align?];
-  return { side, align: align ?? 'center' };
-};
-
-const resolveSide = (rect: DOMRect, width: number, height: number): Side => {
-  const { side } = parsePlacement();
-  const space = {
-    top: rect.top,
-    bottom: window.innerHeight - rect.bottom,
-    left: rect.left,
-    right: window.innerWidth - rect.right,
-  };
-  const opposite: Record<Side, Side> = {
-    top: 'bottom',
-    bottom: 'top',
-    left: 'right',
-    right: 'left',
-  };
-  const required =
-    side === 'top' || side === 'bottom' ? height + props.offset : width + props.offset;
-  if (space[side] < required && space[opposite[side]] > space[side]) return opposite[side];
-  return side;
-};
-
-const verticalPosition = (
-  rect: DOMRect,
-  size: { width: number; height: number },
-  side: Side,
-  align: Align,
-): { left: number; top: number; arrow: string } => {
-  const { width, height } = size;
-  const rawTop = side === 'top' ? rect.top - props.offset - height : rect.bottom + props.offset;
-  const top = clamp(rawTop, 8, window.innerHeight - height - 8);
-  const anchor =
-    align === 'start'
-      ? rect.left
-      : align === 'end'
-        ? rect.right - width
-        : rect.left + rect.width / 2 - width / 2;
-  const left = clamp(anchor, 8, window.innerWidth - width - 8);
-  return {
-    left,
-    top,
-    arrow: `${clamp(rect.left + rect.width / 2 - left, 12, Math.max(16, width - 12))}px`,
-  };
-};
-
-const horizontalPosition = (
-  rect: DOMRect,
-  size: { width: number; height: number },
-  side: Side,
-  align: Align,
-): { left: number; top: number; arrow: string } => {
-  const { width, height } = size;
-  const rawLeft = side === 'left' ? rect.left - props.offset - width : rect.right + props.offset;
-  const left = clamp(rawLeft, 8, window.innerWidth - width - 8);
-  const anchor =
-    align === 'start'
-      ? rect.top
-      : align === 'end'
-        ? rect.bottom - height
-        : rect.top + rect.height / 2 - height / 2;
-  const top = clamp(anchor, 8, window.innerHeight - height - 8);
-  return {
-    left,
-    top,
-    arrow: `${clamp(rect.top + rect.height / 2 - top, 12, Math.max(16, height - 12))}px`,
-  };
-};
-
-const update = (): void => {
-  const rect = triggerEl.value?.getBoundingClientRect();
-  if (!rect || !bubble.value) return;
-  const width = bubble.value.offsetWidth;
-  const height = bubble.value.offsetHeight;
-  const { align } = parsePlacement();
-  const side = resolveSide(rect, width, height);
-  activeSide.value = side;
-  const position =
-    side === 'top' || side === 'bottom'
-      ? verticalPosition(rect, { width, height }, side, align)
-      : horizontalPosition(rect, { width, height }, side, align);
-  style.value = {
-    left: `${Math.round(position.left)}px`,
-    top: `${Math.round(position.top)}px`,
-  };
-  arrowStyle.value =
-    side === 'top' || side === 'bottom' ? { left: position.arrow } : { top: position.arrow };
+const measure = (): void => {
+  const element = bubble.value;
+  const next = element
+    ? { width: element.offsetWidth, height: element.offsetHeight }
+    : { width: 0, height: 0 };
+  if (next.width !== panelSize.value.width || next.height !== panelSize.value.height) {
+    panelSize.value = next;
+  }
 };
 
 let showTimer: ReturnType<typeof setTimeout> | null = null;
 let hideTimer: ReturnType<typeof setTimeout> | null = null;
-let bound = false;
 
 const clearShowTimer = (): void => {
   if (showTimer) clearTimeout(showTimer);
@@ -323,70 +259,48 @@ const hide = (immediate = false): void => {
   setOpen(false);
 };
 
-const onKeydown = (event: KeyboardEvent): void => {
-  if (event.key === 'Escape') hide(true);
-};
-
-const onPointerDown = (event: PointerEvent): void => {
-  const target = event.target as Node | null;
-  if (!target) return;
-  if (triggerEl.value?.contains(target) || bubble.value?.contains(target)) return;
-  hide(true);
-};
+useDismiss({
+  active: computed(() => isOpen.value && !props.inline),
+  onDismiss: () => hide(true),
+  ignore: [triggerEl, bubble],
+  outside: () => resolvedTrigger.value === 'click',
+  event: 'pointerdown',
+});
 
 const onMouseEnter = (): void => {
-  if (props.trigger === 'hover') show();
+  if (resolvedTrigger.value === 'hover') show();
 };
 
 const onMouseLeave = (): void => {
-  if (props.trigger === 'hover') hide();
+  if (resolvedTrigger.value === 'hover') hide();
 };
 
 const onFocusIn = (): void => {
-  if (props.trigger === 'hover' || props.trigger === 'focus') show(true);
+  if (resolvedTrigger.value === 'hover' || resolvedTrigger.value === 'focus') show(true);
 };
 
 const onFocusOut = (): void => {
-  if (props.trigger === 'hover' || props.trigger === 'focus') hide(true);
+  if (resolvedTrigger.value === 'hover' || resolvedTrigger.value === 'focus') hide(true);
 };
 
 const onClick = (): void => {
-  if (props.trigger !== 'click') return;
+  if (resolvedTrigger.value !== 'click') return;
   if (isOpen.value) hide(true);
   else show(true);
 };
 
-const bindWindow = (): void => {
-  if (bound || typeof window === 'undefined') return;
-  bound = true;
-  window.addEventListener('scroll', update, { passive: true, capture: true });
-  window.addEventListener('resize', update, { passive: true });
-  document.addEventListener('keydown', onKeydown);
-  if (props.trigger === 'click') document.addEventListener('pointerdown', onPointerDown, true);
-};
-
-const unbindWindow = (): void => {
-  if (!bound) return;
-  bound = false;
-  window.removeEventListener('scroll', update, { capture: true });
-  window.removeEventListener('resize', update);
-  document.removeEventListener('keydown', onKeydown);
-  document.removeEventListener('pointerdown', onPointerDown, true);
-};
-
 watch(
-  [isOpen, () => props.inline],
-  ([open, inline]) => {
-    if (!open || inline || typeof window === 'undefined') {
-      unbindWindow();
+  [isOpen, () => props.inline, bubble, () => props.content, () => props.maxWidth],
+  () => {
+    if (!isOpen.value || props.inline) {
+      if (panelSize.value.width || panelSize.value.height) {
+        panelSize.value = { width: 0, height: 0 };
+      }
       return;
     }
-    void nextTick(() => {
-      update();
-      bindWindow();
-    });
+    void nextTick(measure);
   },
-  { immediate: true },
+  { immediate: true, flush: 'post' },
 );
 
 watch(
@@ -398,12 +312,12 @@ watch(
 
 onMounted(() => {
   mounted.value = true;
+  coarsePointer.value = window.matchMedia('(pointer: coarse)').matches;
 });
 
 onBeforeUnmount(() => {
   clearShowTimer();
   clearHideTimer();
-  unbindWindow();
 });
 </script>
 
@@ -464,7 +378,7 @@ onBeforeUnmount(() => {
 
 .u-tooltip__bubble {
   position: fixed;
-  z-index: var(--uilo-z-feedback, 4000);
+  z-index: var(--uilo-z-feedback);
   max-width: 280px;
   padding: var(--uilo-space-1) var(--uilo-space-2);
   border-radius: var(--uilo-radius-sm);
