@@ -124,3 +124,43 @@ describe('inline 预览', () => {
     expect(wrapper.find('[role="tooltip"]').exists()).toBe(false);
   });
 });
+
+describe('定位与箭头', () => {
+  it('按 placement 对齐并输出箭头偏移', async () => {
+    const widthSpy = vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(120);
+    const heightSpy = vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(40);
+    const wrapper = mount(UTooltip, {
+      ...options,
+      props: { content: '定位说明', placement: 'bottom-start' },
+      slots: { default: '<button type="button">按钮</button>' },
+      attachTo: document.body,
+    });
+    const trigger = wrapper.find('.u-tooltip__trigger').element as HTMLElement;
+    vi.spyOn(trigger, 'getBoundingClientRect').mockReturnValue({
+      left: 100,
+      top: 100,
+      right: 180,
+      bottom: 120,
+      width: 80,
+      height: 20,
+      x: 100,
+      y: 100,
+      toJSON: () => ({}),
+    } as DOMRect);
+
+    await wrapper.find('.u-tooltip__trigger').trigger('mouseenter');
+    await vi.waitFor(() => {
+      const bubble = wrapper.find('[role="tooltip"]');
+      expect(bubble.exists()).toBe(true);
+      expect((bubble.element as HTMLElement).style.left).toBe('100px');
+    });
+    const bubble = wrapper.find('[role="tooltip"]');
+    expect((bubble.element as HTMLElement).style.top).toBe('128px');
+    expect(bubble.classes()).toContain('is-bottom');
+    expect((wrapper.find('.u-tooltip__arrow').element as HTMLElement).style.left).toBe('40px');
+
+    wrapper.unmount();
+    widthSpy.mockRestore();
+    heightSpy.mockRestore();
+  });
+});
