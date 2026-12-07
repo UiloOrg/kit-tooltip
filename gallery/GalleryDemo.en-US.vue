@@ -17,18 +17,18 @@ import { UTooltip } from '@uilo/kit-tooltip';
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 200px;
+  width: calc(200 * var(--uilo-unit));
   padding: var(--uilo-space-2);
   border-radius: var(--uilo-radius-lg);
   background-color: var(--uilo-color-bg-subtle);
 }
 
 .gallery-demo :deep(.u-tooltip__trigger) {
-  margin-bottom: 6px;
+  margin-bottom: var(--uilo-size-6);
 }
 
 .gallery-demo :deep(.u-tooltip__trigger .u-button) {
-  height: 24px;
+  height: var(--uilo-size-24);
   padding: 0 var(--uilo-space-2);
   font-size: var(--uilo-font-size-12);
 }
