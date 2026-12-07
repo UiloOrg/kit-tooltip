@@ -191,7 +191,9 @@ const arrowStyle = computed<Record<string, string>>(() => {
   return result;
 });
 const maxWidthValue = computed(() =>
-  typeof props.maxWidth === 'number' ? `${props.maxWidth}px` : props.maxWidth,
+  typeof props.maxWidth === 'number'
+    ? `calc(${props.maxWidth} * var(--uilo-unit))`
+    : props.maxWidth,
 );
 const bubbleStyle = computed<Record<string, string | number> | undefined>(() => {
   if (props.inline) return undefined;
@@ -379,7 +381,7 @@ onBeforeUnmount(() => {
 .u-tooltip__bubble {
   position: fixed;
   z-index: var(--uilo-z-feedback);
-  max-width: 280px;
+  max-width: var(--uilo-size-280);
   padding: var(--uilo-space-1) var(--uilo-space-2);
   border-radius: var(--uilo-radius-sm);
   background: var(--uilo-color-text-primary);
@@ -394,25 +396,25 @@ onBeforeUnmount(() => {
 
 .u-tooltip__arrow {
   position: absolute;
-  width: 8px;
-  height: 8px;
+  width: var(--uilo-size-8);
+  height: var(--uilo-size-8);
   background: inherit;
   transform: rotate(45deg);
 }
 
 .u-tooltip__bubble.is-top .u-tooltip__arrow {
-  bottom: -4px;
+  bottom: calc(-1 * var(--uilo-size-4));
 }
 
 .u-tooltip__bubble.is-bottom .u-tooltip__arrow {
-  top: -4px;
+  top: calc(-1 * var(--uilo-size-4));
 }
 
 .u-tooltip__bubble.is-left .u-tooltip__arrow {
-  right: -4px;
+  right: calc(-1 * var(--uilo-size-4));
 }
 
 .u-tooltip__bubble.is-right .u-tooltip__arrow {
-  left: -4px;
+  left: calc(-1 * var(--uilo-size-4));
 }
 </style>
