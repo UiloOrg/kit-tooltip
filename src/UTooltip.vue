@@ -126,8 +126,9 @@ export interface Slots {
 </script>
 
 <script setup lang="ts">
-import { useComponentEvents, useComponentProps } from '@uilo/kit-config';
+import { useComponentEvents, useComponentProps, useInputMode } from '@uilo/kit-config';
 import { useAnchorLayout, useDismiss, useZIndex } from '@uilo/kit-overlay';
+import { px } from '@uilo/kit-unit';
 import { useId } from '@uilo/kit-use-id';
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 
@@ -158,10 +159,10 @@ const mounted = ref(false);
 const triggerEl = ref<HTMLElement | null>(null);
 const bubble = ref<HTMLElement | null>(null);
 const innerOpen = ref(props.defaultOpen);
-const coarsePointer = ref(false);
+const inputMode = useInputMode();
 const isOpen = computed(() => props.open ?? innerOpen.value);
 const resolvedTrigger = computed<TooltipTrigger>(() =>
-  props.trigger === 'hover' && coarsePointer.value ? 'click' : props.trigger,
+  props.trigger === 'hover' && inputMode.value.coarsePointer ? 'click' : props.trigger,
 );
 const zIndex = useZIndex(
   'feedback',
@@ -191,9 +192,7 @@ const arrowStyle = computed<Record<string, string>>(() => {
   return result;
 });
 const maxWidthValue = computed(() =>
-  typeof props.maxWidth === 'number'
-    ? `calc(${props.maxWidth} * var(--uilo-unit))`
-    : props.maxWidth,
+  typeof props.maxWidth === 'number' ? px(props.maxWidth) : props.maxWidth,
 );
 const bubbleStyle = computed<Record<string, string | number> | undefined>(() => {
   if (props.inline) return undefined;
@@ -314,7 +313,6 @@ watch(
 
 onMounted(() => {
   mounted.value = true;
-  coarsePointer.value = window.matchMedia('(pointer: coarse)').matches;
 });
 
 onBeforeUnmount(() => {
