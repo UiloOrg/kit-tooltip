@@ -13,10 +13,10 @@ English | [简体中文](https://github.com/UiloOrg/kit-tooltip/blob/main/README
 
 Short hint on hover, focus or click with 12 placements, arrow, delays, controlled open state and automatic flipping.
 
-- Category：Overlay
-- Since：0.1.0
-- Repository：[UiloOrg/kit-tooltip](https://github.com/UiloOrg/kit-tooltip)
-- Documentation：[uilo.dev/components/tooltip](https://uilo.dev/components/tooltip)
+- Category: Overlay
+- Since: 0.1.0
+- Repository: [UiloOrg/kit-tooltip](https://github.com/UiloOrg/kit-tooltip)
+- Documentation: [uiloorg.github.io/kit/components/tooltip](https://uiloorg.github.io/kit/components/tooltip)
 
 ## Install
 
