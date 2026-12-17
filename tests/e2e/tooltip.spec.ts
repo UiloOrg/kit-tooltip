@@ -40,3 +40,41 @@ test('tooltip：位置、触发、延迟与受控状态', async ({ page }, testI
   await captureStep(page, testInfo, '05-controlled');
   expect(errors).toEqual([]);
 });
+
+test('tooltip：初始打开、禁用关闭、关闭延迟与卸载清理', async ({ page }, testInfo) => {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('/?demo=coverage');
+  await expect(page.locator('#coverage')).toBeVisible();
+  const initialTooltip = page.getByRole('tooltip').filter({ hasText: '初始打开' });
+  await expect(initialTooltip).toBeVisible();
+  await captureStep(page, testInfo, '06-initial-open', { selector: '#coverage' });
+
+  const disabledTrigger = page.locator('#tooltip-disabled-trigger');
+  await disabledTrigger.click();
+  const disabledTooltip = page.getByRole('tooltip').filter({ hasText: '禁用切换' });
+  await expect(disabledTooltip).toBeVisible();
+  await expect(page.locator('#tooltip-disabled-state')).toHaveText('open');
+  await page.locator('#tooltip-toggle-disabled').click();
+  await expect(disabledTooltip).toHaveCount(0);
+  await expect(page.locator('#tooltip-disabled-state')).toHaveText('closed');
+  await captureStep(page, testInfo, '07-disabled-hide', { selector: '#coverage' });
+
+  const delayTrigger = page.locator('#delay button').first();
+  await delayTrigger.hover();
+  const delayTooltip = page.getByRole('tooltip').filter({ hasText: '400ms' });
+  await expect(delayTooltip).toBeVisible({ timeout: 3_000 });
+  await page.locator('#delay .demo-hint').hover();
+  await expect(delayTooltip).toHaveCount(0, { timeout: 3_000 });
+  await captureStep(page, testInfo, '08-close-delay', { selector: '#delay' });
+
+  const unmountTrigger = page.locator('#tooltip-unmount-trigger');
+  await unmountTrigger.hover();
+  await expect(page.getByRole('tooltip').filter({ hasText: '卸载测试' })).toBeVisible();
+  await page.locator('#tooltip-unmount').click();
+  await expect(unmountTrigger).toHaveCount(0);
+  await expect(page.getByRole('tooltip').filter({ hasText: '卸载测试' })).toHaveCount(0);
+  await captureStep(page, testInfo, '09-unmounted', { selector: '#delay' });
+
+  expect(errors).toEqual([]);
+});

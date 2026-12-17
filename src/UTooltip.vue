@@ -196,9 +196,7 @@ const maxWidthValue = computed(() =>
 );
 const bubbleStyle = computed<Record<string, string | number> | undefined>(() => {
   if (props.inline) return undefined;
-  return zIndex.value === undefined
-    ? { ...style.value, maxWidth: maxWidthValue.value }
-    : { ...style.value, maxWidth: maxWidthValue.value, zIndex: zIndex.value };
+  return { ...style.value, maxWidth: maxWidthValue.value, zIndex: zIndex.value ?? '' };
 });
 
 const measure = (): void => {

@@ -6,6 +6,15 @@ import DelayDemo from '../../examples/DelayDemo.vue';
 import PlacementDemo from '../../examples/PlacementDemo.vue';
 import TriggerDemo from '../../examples/TriggerDemo.vue';
 
+import CoverageDemo from './CoverageDemo.vue';
+
+if (new URLSearchParams(window.location.search).get('demo') === 'coverage') {
+  const coverage = document.createElement('div');
+  coverage.id = 'coverage';
+  document.body.appendChild(coverage);
+  createApp(CoverageDemo).mount(coverage);
+}
+
 createApp(BasicDemo).mount('#app');
 
 for (const [id, component] of [
