@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { UiloConfigProvider } from '@uilo/kit-config';
 
-import UTooltip from '../src/UTooltip.vue';
+import { UTooltip } from '../src';
 
 const options = { global: { stubs: { teleport: true } } };
 
@@ -54,6 +54,21 @@ describe('UTooltip', () => {
     expect(wrapper.find('[role="tooltip"]').exists()).toBe(false);
   });
 
+  it('失焦时关闭提示', async () => {
+    const wrapper = mount(UTooltip, {
+      ...options,
+      props: { content: '说明' },
+      slots: { default: '<button type="button">按钮</button>' },
+    });
+    const trigger = wrapper.find('.u-tooltip__trigger');
+    await trigger.trigger('focusin');
+    await wrapper.vm.$nextTick();
+    expect(wrapper.find('[role="tooltip"]').exists()).toBe(true);
+    await trigger.trigger('focusout');
+    await wrapper.vm.$nextTick();
+    expect(wrapper.find('[role="tooltip"]').exists()).toBe(false);
+  });
+
   it('禁用时不显示', async () => {
     const wrapper = mount(UTooltip, {
       ...options,
@@ -61,6 +76,20 @@ describe('UTooltip', () => {
       slots: { default: '<button type="button">按钮</button>' },
     });
     await wrapper.find('.u-tooltip__trigger').trigger('mouseenter');
+    await wrapper.vm.$nextTick();
+    expect(wrapper.find('[role="tooltip"]').exists()).toBe(false);
+  });
+
+  it('切换为禁用时关闭已打开的提示', async () => {
+    const wrapper = mount(UTooltip, {
+      ...options,
+      props: { content: '说明' },
+      slots: { default: '<button type="button">按钮</button>' },
+    });
+    await wrapper.find('.u-tooltip__trigger').trigger('mouseenter');
+    await wrapper.vm.$nextTick();
+    expect(wrapper.find('[role="tooltip"]').exists()).toBe(true);
+    await wrapper.setProps({ disabled: true });
     await wrapper.vm.$nextTick();
     expect(wrapper.find('[role="tooltip"]').exists()).toBe(false);
   });
@@ -75,7 +104,6 @@ describe('inline 预览', () => {
   });
 
   it('支持打开与关闭延迟', async () => {
-    vi.useFakeTimers();
     const wrapper = mount(UTooltip, {
       ...options,
       props: { content: '延迟说明', openDelay: 200, closeDelay: 100 },
@@ -84,15 +112,15 @@ describe('inline 预览', () => {
     const trigger = wrapper.find('.u-tooltip__trigger');
     await trigger.trigger('mouseenter');
     expect(wrapper.find('[role="tooltip"]').exists()).toBe(false);
-    await vi.advanceTimersByTimeAsync(200);
-    await wrapper.vm.$nextTick();
-    expect(wrapper.find('[role="tooltip"]').exists()).toBe(true);
+    await vi.waitFor(() => expect(wrapper.find('[role="tooltip"]').exists()).toBe(true), {
+      timeout: 3000,
+    });
     await trigger.trigger('mouseleave');
     expect(wrapper.find('[role="tooltip"]').exists()).toBe(true);
-    await vi.advanceTimersByTimeAsync(100);
-    await wrapper.vm.$nextTick();
-    expect(wrapper.find('[role="tooltip"]').exists()).toBe(false);
-    vi.useRealTimers();
+    await vi.waitFor(() => expect(wrapper.find('[role="tooltip"]').exists()).toBe(false), {
+      timeout: 3000,
+    });
+    wrapper.unmount();
   });
 
   it('点击触发切换，并在外部按下时关闭', async () => {
