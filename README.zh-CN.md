@@ -9,8 +9,6 @@
 
 [English](https://github.com/UiloOrg/kit-tooltip/blob/main/README.md) | 简体中文
 
-> 自动生成，请修改组件 `<script>` 块的 TSDoc、`src/i18n/*.json` 文案或 `package.json` 的 `uilo` 后运行 `pnpm docs:gen`。
-
 悬浮、聚焦或点击时显示简短说明，支持 12 个方向、箭头、延迟、受控显示与自动翻转。
 
 - 分类：浮层

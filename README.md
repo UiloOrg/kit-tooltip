@@ -9,8 +9,6 @@
 
 English | [简体中文](https://github.com/UiloOrg/kit-tooltip/blob/main/README.zh-CN.md)
 
-> Auto-generated. Edit TSDoc in the component `<script>` block, copy in `src/i18n/*.json`, or `uilo` in `package.json`, then run `pnpm docs:gen`.
-
 Short hint on hover, focus or click with 12 placements, arrow, delays, controlled open state and automatic flipping.
 
 - Category: Overlay
