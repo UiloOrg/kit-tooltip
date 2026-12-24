@@ -12,7 +12,6 @@
 悬浮、聚焦或点击时显示简短说明，支持 12 个方向、箭头、延迟、受控显示与自动翻转。
 
 - 分类：浮层
-- 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-tooltip](https://github.com/UiloOrg/kit-tooltip)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/tooltip](https://uiloorg.github.io/kit/zh-CN/components/tooltip)
 
