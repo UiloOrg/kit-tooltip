@@ -1,7 +1,7 @@
 {
   "name": "@uilo/kit-tooltip",
   "version": "1.0.0",
-  "description": "Uilo base-vue UTooltip 组件",
+  "description": "UTooltip component for Uilo base-vue",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
