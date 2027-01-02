@@ -11,6 +11,7 @@ export default defineUiloConfig({
       siteId: 'kit',
       sitePath: 'components/tooltip',
       category: { 'zh-CN': '浮层', 'en-US': 'Overlay' },
+      since: '1.0.1',
       examplesOrder: ['BasicDemo', 'PlacementDemo', 'TriggerDemo', 'DelayDemo', 'ControlledDemo'],
       readmeBanner: {
         light: '/brand/uilo-kit-lockup.svg',
